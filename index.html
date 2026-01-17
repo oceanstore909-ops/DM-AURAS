@@ -1,0 +1,181 @@
+<html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DM COMMUNITY - AURAS</title>
+  <style>
+    /* =============== TEMA DM COMMUNITY - NOITE E LUA =============== */
+    :root {
+      --black: #05070a;
+      --white: #ffffff;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --accent-glow: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--black);
+      background-image: 
+        radial-gradient(circle at 50% 10%, var(--accent-glow) 0%, transparent 45%),
+        linear-gradient(180deg, #05070a 0%, #0f172a 100%);
+      background-attachment: fixed;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Estrelas sutis */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(white 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    nav {
+      position: fixed; top: 0; width: 100%; padding: 1.5rem 2rem; z-index: 100;
+      background: rgba(5, 7, 10, 0.8); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
+    .logo { 
+      width: 40px; height: 40px; background: var(--white); color: var(--black); 
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; 
+      font-weight: 900; box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .brand-text { font-size: 1.5rem; font-weight: 900; }
+
+    .main-content { max-width: 1200px; margin: 0 auto; padding: 8rem 2rem 4rem; position: relative; }
+    
+    .hero { text-align: center; margin-bottom: 4rem; }
+    .hero h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem; }
+    .hero h1 span { background: linear-gradient(to right, #fff, #a78bfa); -webkit-background-clip: text; color: transparent; }
+    .hero p { color: var(--gray-400); font-size: 1.1rem; }
+
+    .category-card {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px; margin-bottom: 1.5rem; overflow: hidden;
+      max-height: 80px; transition: all 0.5s ease;
+    }
+    .category-card.expanded { max-height: 2000px; background: rgba(255, 255, 255, 0.05); }
+
+    .category-header { padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .category-badge { background: var(--white); color: var(--black); padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; }
+
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; padding: 2rem; }
+    
+    .item-link {
+      background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 1rem; border-radius: 10px; display: flex; align-items: center; gap: 1rem;
+      text-decoration: none; color: white; transition: 0.3s;
+    }
+    .item-link:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-3px); border-color: white; }
+    
+    .item-icon { width: 35px; height: 35px; background: white; color: black; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .item-info { flex: 1; overflow: hidden; }
+    .item-title { font-weight: 600; font-size: 0.9rem; }
+    .item-url { font-size: 0.7rem; color: var(--gray-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .copy-btn { background: rgba(255, 255, 255, 0.1); border: none; color: white; padding: 8px; border-radius: 6px; cursor: pointer; }
+
+    footer { padding: 4rem; text-align: center; color: var(--gray-500); border-top: 1px solid rgba(255,255,255,0.05); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">D</div>
+      <div class="brand-text">DM COMMUNITY</div>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <section class="hero">
+      <h1><span>DM COMMUNITY</span> AURAS</h1>
+      <p>As melhores auras funcionando para o DM DEVOURER!</p>
+    </section>
+
+    <div class="category-card">
+      <div class="category-header" onclick="this.parentElement.classList.toggle('expanded')">
+        <h3>Redemoinho <span class="category-badge">10 ITENS</span></h3>
+        <span>+</span>
+      </div>
+      <div class="links-grid">
+        <script>
+          const redLinks = ["7dbea6f846bec24b805ffd53002bbf65", "7b12575a97dfdf4a98e13545f5b76e00", "d70e19751318d54ea282e6063279b5b4", "1dc4cfec1a46c844a769011110d6eaa7", "51d88ae0e5efa144aba601f41583ce4b", "f5ee58a0e9f19944a56c512a94fb627c", "5efabac7229c0b44aa4778c45ba6031b", "189f67ca3c754748a124325eff8bcff9", "16c31e7711119f4c8a18966dd621f5d5", "1f9dc3dd21e9fb4b9b0088512df88887"];
+          redLinks.forEach((code, i) => {
+            document.write(`
+              <a class="item-link" href="https://www.roblox.com/share?code=${code}&type=AvatarItemDetails" target="_blank">
+                <div class="item-icon">${i+1}</div>
+                <div class="item-info"><div class="item-title">Redemoinho #${i+1}</div><div class="item-url">${code}</div></div>
+                <button class="copy-btn" onclick="event.preventDefault(); copyText('${code}')">📋</button>
+              </a>
+            `);
+          });
+        </script>
+      </div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header" onclick="this.parentElement.classList.toggle('expanded')">
+        <h3>Bracelete <span class="category-badge">10 ITENS</span></h3>
+        <span>+</span>
+      </div>
+      <div class="links-grid">
+        <script>
+          const bracLinks = ["121745762220131", "103822716795043", "126864450805469", "131945559147247", "131945559147247", "114709558198676", "100100445545145", "92113554873800", "97010078599081", "89458122090922"];
+          bracLinks.forEach((id, i) => {
+            document.write(`
+              <a class="item-link" href="https://www.roblox.com/catalog/${id}/Bracelet" target="_blank">
+                <div class="item-icon">${i+1}</div>
+                <div class="item-info"><div class="item-title">Bracelete #${i+1}</div><div class="item-url">${id}</div></div>
+                <button class="copy-btn" onclick="event.preventDefault(); copyText('${id}')">📋</button>
+              </a>
+            `);
+          });
+        </script>
+      </div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-header" onclick="this.parentElement.classList.toggle('expanded')">
+        <h3>Pantufa <span class="category-badge">11 ITENS</span></h3>
+        <span>+</span>
+      </div>
+      <div class="links-grid">
+        <script>
+          const panLinks = ["960077ccaff7a84abcf1c97769d4e48f", "bdf2feb007fd5749ba7012ca9908f43d", "c99c7c5fe3400646b294cd07ec9e1a3a", "ef7309296badcb4c97a2e0185eed441b", "b6cf43ace89e0246932eb855e1a8adbd", "9bee738057e1a742bb73d66cadeb855b", "ef2064a511547346bb58630946ca2d02", "6ec014d26469ff42877f9dd7dde19d2a", "44459db8830678449d38a4f676093a63", "7e266d078d8d2e40b223f45778ce5ab2", "c89647248c2b134fb45fd1b73e1ccc07"];
+          panLinks.forEach((code, i) => {
+            document.write(`
+              <a class="item-link" href="https://www.roblox.com/share?code=${code}&type=AvatarItemDetails" target="_blank">
+                <div class="item-icon">${i+1}</div>
+                <div class="item-info"><div class="item-title">Pantufa #${i+1}</div><div class="item-url">${code}</div></div>
+                <button class="copy-btn" onclick="event.preventDefault(); copyText('${code}')">📋</button>
+              </a>
+            `);
+          });
+        </script>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 DM COMMUNITY. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      alert('Copiado para a área de transferência!');
+    }
+  </script>
+
+</body></html>
